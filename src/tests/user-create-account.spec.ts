@@ -3,7 +3,7 @@ import { test } from '../fixtures/pages';
 
 test.describe('User create account functional tests', () => {
     test.beforeEach(async ({ wiki }) => {
-        wiki.navigate();
+        await wiki.navigate();
     });
 
     // Just a note why we didn't made the case for the full create account scenario:

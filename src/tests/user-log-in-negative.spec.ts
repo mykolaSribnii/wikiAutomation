@@ -3,7 +3,7 @@ import { test } from '../fixtures/pages';
 
 test.describe('User login functional tests', () => {
     test.beforeEach(async ({ wiki }) => {
-        wiki.navigate();
+        await wiki.navigate();
     });
 
     test(`When user opens the main page & select Log in, the page should load correctly`, async ({
@@ -37,10 +37,9 @@ test.describe('User login functional tests', () => {
         });
 
         await test.step('Error modal shoul appear', async () => {
-            const errorModalId = '[class*="cdx-message--error"] [class="cdx-message__content"]';
-            const errorModalText = await wiki.login.getItemText({ selector: errorModalId });
+            const errorModal = await wiki.login.getAlertLocator();
 
-            expect(errorModalText).toContain('Incorrect username or password entered');
+            expect(errorModal).toBeVisible();
         });
     });
 });

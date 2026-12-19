@@ -5,7 +5,7 @@ export default defineConfig({
     fullyParallel: true,
     timeout: 60000,
     forbidOnly: !!process.env.CI,
-    workers: process.env.CI ? 1 : undefined,
+    workers: process.env.CI ? Number(process.env.WORKERS) || 8 : undefined,
     reporter: [['html', { open: 'never' }]],
     use: {
         trace: 'on-first-retry',

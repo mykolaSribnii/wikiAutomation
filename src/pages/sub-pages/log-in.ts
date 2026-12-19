@@ -7,9 +7,7 @@ const keepLoggedCheckbox = '[id="wpRemember"]';
 const loginBtn = '[id="wpLoginAttempt"]';
 const captcha = '[id="mw-input-captchaWord"]';
 
-export class Login {
-    public constructor(protected readonly page: Page) {}
-
+export class Login extends BasePage {
     public async complete(props: { username: string; password: string; keepLoggedIn?: boolean }) {
         await this.page.locator(usernameField).waitFor();
         await this.page.locator(usernameField).fill(props.username);
@@ -29,9 +27,5 @@ export class Login {
             await this.page.locator(captcha).fill('12334sfsfs');
             await this.page.locator(loginBtn).click();
         }
-    }
-
-    public async getItemText(props: { selector: string }) {
-        return await this.page.locator(props.selector).textContent();
     }
 }
