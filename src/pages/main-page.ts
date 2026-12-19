@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { Page } from '@playwright/test';
 import { BasePage } from './base-page';
 import { Header } from './sub-pages/header';
 import { Login } from './sub-pages/log-in';

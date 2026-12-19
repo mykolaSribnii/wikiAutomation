@@ -36,7 +36,7 @@ jobs:
             - name: Run Playwright tests
               id: run_tests
               env:
-                  WORKERS: 6
+                  WORKERS: 4
               run: HOME=/root yarn test
 
             - name: Upload Playwright report
