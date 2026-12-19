@@ -3,3 +3,14 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+# Dependencies
+node_modules/
+
+# Yarn generated files
+.pnp.*
+.yarn/install-state.gz
+.yarn/cache/
+.yarn/unplugged/
+
+# npm lock
+package-lock.json
