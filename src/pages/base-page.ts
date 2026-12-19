@@ -4,10 +4,14 @@ export abstract class BasePage {
     public constructor(protected readonly page: Page) {}
 
     public async navigate() {
-        this.page.goto('https://en.wikipedia.org/', { waitUntil: 'domcontentloaded' });
+        await this.page.goto('https://en.wikipedia.org/', { waitUntil: 'load' });
     }
 
     public async getItemText(props: { selector: string }) {
-        return await this.page.locator(props.selector).textContent();
+        return this.page.locator(props.selector).textContent();
+    }
+
+    public async getAlertLocator() {
+        return this.page.getByRole('alert').first();
     }
 }
