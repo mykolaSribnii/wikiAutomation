@@ -8,11 +8,11 @@ test.describe('User create account functional tests', () => {
 
     // Just a note why we didn't made the case for the full create account scenario:
 
-    // 1). It has a captcha, so there's hard to login via automated tools, sorry for that :3
+    // 1). It has a captcha, so there's hard to login via automated tools
 
     // 2). Instead we can take a look on the requests, and make sure that at least the main one is loaded correctly
 
-    // 3). Skip the negative cases, just to avoid making this suite bigger ( I can live code it later if needed xD)
+    // 3). Skip the negative cases, just to avoid making this suite bigger
 
     test(`When user opens the main page & select create account, the page should load correctly`, async ({
         wiki,
@@ -20,7 +20,7 @@ test.describe('User create account functional tests', () => {
     }) => {
         // main request with the page content
         const phpHtmlRequestPromise = page.waitForResponse(response =>
-            response.url().includes('index.php'),
+            response.url().includes('/auth.wikimedia.org/'),
         );
 
         // here we're using the skipLoad option on navigation , to allow the listener above catch the request
