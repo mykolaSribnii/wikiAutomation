@@ -34,11 +34,14 @@ jobs:
               run: yarn install --immutable
 
             - name: Run Playwright tests
+              id: run_tests
+              env:
+                  WORKERS: 6
               run: HOME=/root yarn test
 
             - name: Upload Playwright report
               uses: actions/upload-artifact@v4
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && steps.run_tests != 'skipped' }}
               with:
                   name: playwright-report
                   path: playwright-report/
