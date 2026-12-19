@@ -1,8 +1,8 @@
 import { Page } from '@playwright/test';
 import { BasePage } from '../base-page';
 
-const usernameField = '[autocomplete="username"]';
-const passwordField = '[autocomplete="current-password"]';
+const usernameField = '[id="wpName1"]';
+const passwordField = '[id="wpPassword1"]';
 const keepLoggedCheckbox = '[id="wpRemember"]';
 const loginBtn = '[id="wpLoginAttempt"]';
 const captcha = '[id="mw-input-captchaWord"]';
